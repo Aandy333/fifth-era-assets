@@ -4,8 +4,11 @@
 
 - jsDelivr base (pinned tag):  
   `https://cdn.jsdelivr.net/gh/Aandy333/fifth-era-assets@v1.0.0/v1.0.0/`
+- Cloudflare R2 base (`r2.dev`, temporary/development endpoint):  
+  `https://pub-f898f0bdf2c1446b97c8aaefed2b3059.r2.dev/fifth-era/v1.0.0/`
 - Manifest: `v1.0.0/manifest.json`
 - `v1.0.0/` contains three 4096×2560 WebP q85 maps plus 434 tiles (`z=0..4`, 256 px).
+- Repository: `https://github.com/Aandy333/fifth-era-assets`
 
 ## Assets
 
