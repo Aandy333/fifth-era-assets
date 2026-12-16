@@ -19,6 +19,8 @@
 | `v1.0.0/maps/world/night_glow.webp` | Black-background night-light mask (`screen` / `lighter`) |
 | `v1.0.0/maps/world/tiles/terrain/` | z=0..4 terrain tiles, 217 files |
 | `v1.0.0/maps/world/tiles/polity/` | z=0..4 polity tiles, 217 files |
+| `v1.0.0/astrolabe.css` | Astrolabe shell styles extracted from the card |
+| `v1.0.0/astrolabe.js` | Astrolabe engine extracted from the card |
 
 ![Terrain preview](docs/preview-terrain.jpg)
 
@@ -37,9 +39,8 @@ into the brief's `0.74–0.96 × 0.06–0.34` box, the two Eldritch cities move 
 Remove/disable the old `THIRD_SHIFT` in the card engine, or read `cities[]` from
 `v1.0.0/manifest.json`. See `docs/city-alignment.csv` for all 51 rows.
 
-`astrolabe.css` / `astrolabe.js` are not part of this art-only repository; they are supplied
-by the card's own extraction/release flow and should be placed next to `manifest.json` when
-assembling the final CDN folder.
+`astrolabe.css` / `astrolabe.js` are the engine files extracted from the card with
+`extract_from_card.py` and are now included next to `manifest.json`.
 
 The tile convention follows `build_map.py`: scaled-image pyramid, top-left origin, z=4 is
 native 4096×2560, each lower level halves both dimensions, 256 px tiles with transparent
