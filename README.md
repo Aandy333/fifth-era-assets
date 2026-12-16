@@ -3,7 +3,7 @@
 《第五纪元：钢铁、魔法、与战争》高清外链地图资产包。
 
 - jsDelivr base (commit-pinned; jsDelivr's `@v1.0.0` permanent cache still serves the pre-HD engine):  
-  `https://cdn.jsdelivr.net/gh/Aandy333/fifth-era-assets@f21d53f4dd5f68073fa24315402d887b92b6d576/v1.0.0/`
+  `https://cdn.jsdelivr.net/gh/Aandy333/fifth-era-assets@b97d7ee87ba03f4a4c714a3b736fabccb54723af/v1.0.0/`
 - Cloudflare R2 base (`r2.dev`, temporary/development endpoint):  
   `https://pub-f898f0bdf2c1446b97c8aaefed2b3059.r2.dev/fifth-era/v1.0.0/`
 - Manifest: `v1.0.0/manifest.json`
@@ -30,7 +30,7 @@
 
 `v1.0.0/astrolabe.js` fetches `manifest.json` from the same CDN base and loads
 `terrain_day.webp`, `polity_day.webp` and `night_glow.webp` as the day, polity and night-glow
-basemaps. It falls back from the R2 source to jsDelivr. The engine also mirrors the map pack's
+basemaps. It falls back from the R2 source to jsDelivr. It also reads a host-provided `#fe-var-bridge` so the card's dynamic variables remain available, and mirrors the map pack's
 third-continent affine mapping and reads the 51 city coordinates from `manifest.cities`.
 
 ## 51 city alignment
