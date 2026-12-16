@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "project": "第五纪元：钢铁、魔法、与战争",
+  "coordinates": {
+    "system": "normalized",
+    "origin": "top-left",
+    "xRange": [
+      0,
+      1
+    ],
+    "yRange": [
+      0,
+      1
+    ]
+  },
+  "bundle": {
+    "css": "astrolabe.css",
+    "js": "astrolabe.js"
+  },
+  "image": {
+    "width": 4096,
+    "height": 2560,
+    "tileSize": 256,
+    "minZoom": 0,
+    "maxZoom": 4
+  },
+  "basemaps": {
+    "terrain": {
+      "full": "maps/world/terrain_day.webp",
+      "tiles": "maps/world/tiles/terrain/{z}/{x}/{y}.webp"
+    },
+    "polity": {
+      "full": "maps/world/polity_day.webp",
+      "tiles": "maps/world/tiles/polity/{z}/{x}/{y}.webp"
+    },
+    "nightGlow": {
+      "full": "maps/world/night_glow.webp",
+      "blendMode": "screen"
+    }
+  },
+  "cities": [
+    {
+      "id": "F01",
+      "name": "圣帕拉蒂姆",
+      "polity": "augusta",
+      "kind": "capital",
+      "zone": 2,
+      "x": 0.275,
+      "y": 0.295,
+      "heat": 5,
+      "tag": "帝都·万轮轨心",
+      "note": "奥古斯塔利亚帝国心腹都城，母亲大河漕运枢纽；「万轮圣座」仅绕本城停泊环轨道巡行。"
+    },
+    {
+      "id": "F02",
+      "name": "斯瓦罗格勒",
+      "polity": "volkov",
+      "kind": "capital",
+      "zone": 2,
+      "x": 0.585,
+      "y": 0.255,
+      "heat": 5,
+      "tag": "重工铁都",
+      "note": "沃尔科夫帝国钢炉与重炮心脏，零外债实业壁垒之柱。"
+    },
+    {
+      "id": "F03",
+      "name": "赫利奥波利斯",
+      "polity": "solvia",
+      "kind": "capital",
+      "zone": 3,
+      "x": 0.225,
+      "y": 0.482,
+      "heat": 4,
+      "tag": "暖海王都",
+      "note": "索尔维亚帝国太阳王都，掌控西暖海舰队与封港断粮闸门。"
+    },
+    {
+      "id": "F04",
+      "name": "梅尔卡特",
+      "polity": "tarshish",
+      "kind": "capital",
+      "zone": 6,
+      "x": 0.644,
+      "y": 0.824,
+      "heat": 4,
+      "tag": "赤铜王座",
+      "note": "塔尔西斯中央集权都城，绿洲石渠命脉与重骑兵总营。"
+    },
+    {
+      "id": "F05",
+      "name": "塞雷尼西玛",
+      "polity": "brava",
+      "kind": "capital",
+      "zone": 3,
+      "x": 0.548,
+      "y": 0.464,
+      "heat": 5,
+      "tag": "潟湖金都",
+      "note": "布拉瓦自由邦水城中枢，十人议会与黄铜之翼期票结算总所。"
+    },
+    {
+      "id": "F06",
+      "name": "阿文提亚",
+      "polity": "helveti",
+      "kind": "capital",
+      "zone": 2,
+      "x": 0.448,
+      "y": 0.282,
+      "heat": 4,
+      "tag": "水闸钟城",
+      "note": "赫尔维蒂联邦高山枢纽，精密发条与大河上游泄洪水闸总控。"
+    },
+    {
+      "id": "F07",
+      "name": "埃萨吉拉",
+      "polity": "babylonia",
+      "kind": "capital",
+      "zone": 5,
+      "x": 0.556,
+      "y": 0.746,
+      "heat": 4,
+      "tag": "玄武岩阶都",
+      "note": "巴比伦尼亚高原联邦圣坛城，扼守倒挂云瀑南端险关。"
+    },
+    {
+      "id": "F08",
+      "name": "利伯塔利亚",
+      "polity": "newastoria",
+      "kind": "capital",
+      "zone": 6,
+      "x": 0.556,
+      "y": 0.924,
+      "heat": 3,
+      "tag": "南峡湾自由港",
+      "note": "新阿斯托里亚联邦独立新都，气候温和、民兵议会与造船厂云集。"
+    },
+    {
+      "id": "F09",
+      "name": "格拉兹海姆",
+      "polity": "skellig",
+      "kind": "capital",
+      "zone": 1,
+      "x": 0.135,
+      "y": 0.135,
+      "heat": 3,
+      "tag": "北峡湾寒都",
+      "note": "斯凯利格大公国冰海长船母港，深冬封海前必囤粮盐。"
+    },
+    {
+      "id": "F10",
+      "name": "伊尔明苏尔",
+      "polity": "grunwald",
+      "kind": "capital",
+      "zone": 1,
+      "x": 0.305,
+      "y": 0.125,
+      "heat": 3,
+      "tag": "林海圣树城",
+      "note": "格林瓦尔德教国圣所，严冬大雪封林，行军补给极艰。"
+    },
+    {
+      "id": "F11",
+      "name": "圣多拉多",
+      "polity": "southerncross",
+      "kind": "capital",
+      "zone": 5,
+      "x": 0.684,
+      "y": 0.664,
+      "heat": 5,
+      "tag": "黄金口总督港",
+      "note": "南十字皇家贸易公司总部，风暴大洋南下航线终点与雨林买办窟。"
+    },
+    {
+      "id": "F12",
+      "name": "艾瑟瑞昂",
+      "polity": "eldridge",
+      "kind": "capital",
+      "zone": 7,
+      "x": 0.8261,
+      "y": 0.2423,
+      "heat": 4,
+      "tag": "冰海尖塔固定都",
+      "note": "艾尔德里奇议会矗立于第三大陆地热裂谷畔的固定尖塔都城，绝非移动城。"
+    },
+    {
+      "id": "G01",
+      "name": "弗洛伦瓦尔",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.215,
+      "y": 0.245,
+      "heat": 3,
+      "tag": "麦仓行省",
+      "note": "大河西岸沃野粮仓，易受上游春汛波及。"
+    },
+    {
+      "id": "G02",
+      "name": "卡兰斯特",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.228,
+      "y": 0.354,
+      "heat": 4,
+      "tag": "旧冠边镇",
+      "note": "第一幕卡兰蒂亚继承战古战场门户，赤龙与黑铁龙残誓交错。"
+    },
+    {
+      "id": "G03",
+      "name": "伏尔坎堡",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.352,
+      "y": 0.236,
+      "heat": 3,
+      "tag": "矿冶坚城",
+      "note": "帝国北翼锻造与炮铜集散堡。"
+    },
+    {
+      "id": "G04",
+      "name": "多恩斯堡",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.382,
+      "y": 0.296,
+      "heat": 4,
+      "tag": "山口锁钥",
+      "note": "面向赫尔维蒂与铁脊山道的河谷要塞。"
+    },
+    {
+      "id": "G05",
+      "name": "文多博纳",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.335,
+      "y": 0.352,
+      "heat": 3,
+      "tag": "河湾商邑",
+      "note": "大河折向东南前的关税与兵站重镇。"
+    },
+    {
+      "id": "G06",
+      "name": "特雷维里",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.148,
+      "y": 0.336,
+      "heat": 3,
+      "tag": "西境隘口",
+      "note": "帝国西南边陲驻防城，紧盯索尔维亚陆海动向。"
+    },
+    {
+      "id": "G07",
+      "name": "阿奎莱亚",
+      "polity": "augusta",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.405,
+      "y": 0.415,
+      "heat": 5,
+      "tag": "金穹内海湾口",
+      "note": "大河入海门户与帝国出海商港，直面布拉瓦金融航线。"
+    },
+    {
+      "id": "G08",
+      "name": "图尔斯克",
+      "polity": "volkov",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.535,
+      "y": 0.295,
+      "heat": 4,
+      "tag": "兵工重镇",
+      "note": "沃尔科夫转轮火器与钢板甲量产中心。"
+    },
+    {
+      "id": "G09",
+      "name": "阿登斯克",
+      "polity": "volkov",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.495,
+      "y": 0.232,
+      "heat": 5,
+      "tag": "铁门前哨",
+      "note": "大战次幕吞并之阿登要地，重炮师团虎视铁门山口。"
+    },
+    {
+      "id": "G10",
+      "name": "奥斯特罗格",
+      "polity": "volkov",
+      "kind": "city",
+      "zone": 1,
+      "x": 0.515,
+      "y": 0.145,
+      "heat": 3,
+      "tag": "北疆寒垒",
+      "note": "苍白冰盖边缘的焦煤与流放矿镇。"
+    },
+    {
+      "id": "G11",
+      "name": "奥洛维茨",
+      "polity": "volkov",
+      "kind": "city",
+      "zone": 2,
+      "x": 0.595,
+      "y": 0.355,
+      "heat": 3,
+      "tag": "南铁道城",
+      "note": "俯瞰灰烬墟与金穹湾东北岸的驻防城。"
+    },
+    {
+      "id": "G12",
+      "name": "贝洛莫尔",
+      "polity": "volkov",
+      "kind": "city",
+      "zone": 1,
+      "x": 0.648,
+      "y": 0.195,
+      "heat": 3,
+      "tag": "冻岸寒港",
+      "note": "沃尔科夫东北寒海港，11-2月封冻停驳。"
+    },
+    {
+      "id": "G13",
+      "name": "卡迪西亚",
+      "polity": "solvia",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.342,
+      "y": 0.452,
+      "heat": 4,
+      "tag": "金穹西岸港",
+      "note": "索尔维亚伸向金穹内海湾的军港与香料转运点。"
+    },
+    {
+      "id": "G14",
+      "name": "阿尔梅拉",
+      "polity": "solvia",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.135,
+      "y": 0.468,
+      "heat": 3,
+      "tag": "血雾北哨",
+      "note": "毗邻科林斯血雾死区的检疫与守备城。"
+    },
+    {
+      "id": "G15",
+      "name": "托莱达",
+      "polity": "solvia",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.245,
+      "y": 0.432,
+      "heat": 3,
+      "tag": "名剑高城",
+      "note": "以冷钢剑刃与王室军械闻名的内陆高城。"
+    },
+    {
+      "id": "G16",
+      "name": "塞维拉",
+      "polity": "solvia",
+      "kind": "city",
+      "zone": 3,
+      "x": 0.292,
+      "y": 0.488,
+      "heat": 4,
+      "tag": "暖海船坞",
+      "note": "跨洋卡拉克帆船整备与沿海农商新贵港。"
+    },
+    {
+      "id": "G17",
+      "name": "法罗萨",
+      "polity": "solvia",
+      "kind": "city",
+      "zone": 4,
+      "x": 0.175,
+      "y": 0.592,
+      "heat": 4,
+      "tag": "信风跳板群岛",
+      "note": "索尔维亚西南群岛，主大陆南下风暴大洋的最后补给站。"
+    },
+    {
+      "id": "G18",
+      "name": "乌提卡",
+      "polity": "tarshish",
+      "kind": "city",
+      "zone": 6,
+      "x": 0.746,
+      "y": 0.788,
+      "heat": 3,
+      "tag": "铜锚东港",
+      "note": "塔尔西斯东岸深水良港与北翼补给枢纽。"
+    },
+    {
+      "id": "G19",
+      "name": "莱普提斯",
+      "polity": "tarshish",
+      "kind": "city",
+      "zone": 6,
+      "x": 0.742,
+      "y": 0.844,
+      "heat": 3,
+      "tag": "流官东邑",
+      "note": "赤铜冶炼与东岸海运装货总港。"
+    },
+    {
+      "id": "G20",
+      "name": "西顿纳",
+      "polity": "tarshish",
+      "kind": "city",
+      "zone": 6,
+      "x": 0.578,
+      "y": 0.842,
+      "heat": 3,
+      "tag": "赤铜矿都",
+      "note": "赤铜巨坑冶炼与草原商队换驼加水重镇。"
+    },
+    {
+      "id": "G21",
+      "name": "希波拉",
+      "polity": "tarshish",
+      "kind": "city",
+      "zone": 6,
+      "x": 0.688,
+      "y": 0.764,
+      "heat": 3,
+      "tag": "北伐前哨城",
+      "note": "自东麓楔入高原肩部的塔尔西斯骑兵屯粮重镇。"
+    },
+    {
+      "id": "G22",
+      "name": "阿德鲁姆",
+      "polity": "tarshish",
+      "kind": "city",
+      "zone": 6,
+      "x": 0.594,
+      "y": 0.876,
+      "heat": 4,
+      "tag": "灰狼南关",
+      "note": "扼守斜向灰狼山口、俯视新阿斯托里亚的集权前线重镇。"
+    },
+    {
+      "id": "H01",
+      "name": "乌尔卡什",
+      "polity": "babylonia",
+      "kind": "stronghold",
+      "zone": 5,
+      "x": 0.588,
+      "y": 0.718,
+      "heat": 3,
+      "tag": "云雾关",
+      "note": "扼守高原东北千米绝壁与云雾羊肠道的石头险关。"
+    },
+    {
+      "id": "H02",
+      "name": "博尔西帕",
+      "polity": "babylonia",
+      "kind": "stronghold",
+      "zone": 5,
+      "x": 0.496,
+      "y": 0.742,
+      "heat": 3,
+      "tag": "黑曜神窟",
+      "note": "高原西缘火山观测圣坛与俯瞰未垦西岸的军械堡。"
+    },
+    {
+      "id": "H03",
+      "name": "拉尔萨姆",
+      "polity": "babylonia",
+      "kind": "stronghold",
+      "zone": 5,
+      "x": 0.558,
+      "y": 0.798,
+      "heat": 3,
+      "tag": "盐晶坛",
+      "note": "高原粉白盐湖畔通往塔尔西斯草原的收税石关。"
+    },
+    {
+      "id": "H04",
+      "name": "费尔黑文",
+      "polity": "newastoria",
+      "kind": "stronghold",
+      "zone": 6,
+      "x": 0.488,
+      "y": 0.916,
+      "heat": 2,
+      "tag": "白崖渔港",
+      "note": "西南温和海湾的修船坞与民兵哨港。"
+    },
+    {
+      "id": "H05",
+      "name": "卡拉维尔",
+      "polity": "newastoria",
+      "kind": "stronghold",
+      "zone": 6,
+      "x": 0.652,
+      "y": 0.918,
+      "heat": 3,
+      "tag": "松林快帆港",
+      "note": "东湾松林快帆与私掠商船聚集的贸易镇。"
+    },
+    {
+      "id": "H06",
+      "name": "雷德蒙德",
+      "polity": "newastoria",
+      "kind": "stronghold",
+      "zone": 6,
+      "x": 0.526,
+      "y": 0.954,
+      "heat": 2,
+      "tag": "南岬灯塔",
+      "note": "西南破碎峡湾最南端风浪监测点与边防炮台。"
+    },
+    {
+      "id": "H07",
+      "name": "热纳瓦",
+      "polity": "helveti",
+      "kind": "stronghold",
+      "zone": 2,
+      "x": 0.418,
+      "y": 0.312,
+      "heat": 4,
+      "tag": "西水闸关",
+      "note": "控制大河上游泄洪节拍的关键闸口堡。"
+    },
+    {
+      "id": "H08",
+      "name": "恩加丁",
+      "polity": "helveti",
+      "kind": "stronghold",
+      "zone": 2,
+      "x": 0.478,
+      "y": 0.328,
+      "heat": 3,
+      "tag": "雪线兵站",
+      "note": "赫尔维蒂佣兵《雪水血誓》集结隘口。"
+    },
+    {
+      "id": "H09",
+      "name": "哈尔斯塔",
+      "polity": "helveti",
+      "kind": "stronghold",
+      "zone": 2,
+      "x": 0.445,
+      "y": 0.228,
+      "heat": 3,
+      "tag": "盐矿山镇",
+      "note": "高脊岩盐与发条零件密坊。"
+    },
+    {
+      "id": "H10",
+      "name": "维尔纳斯",
+      "polity": "skellig",
+      "kind": "stronghold",
+      "zone": 1,
+      "x": 0.095,
+      "y": 0.195,
+      "heat": 2,
+      "tag": "峡湾铁埠",
+      "note": "西北海崖铁矿与捕鲸前哨。"
+    },
+    {
+      "id": "H11",
+      "name": "梅斯特尔",
+      "polity": "brava",
+      "kind": "stronghold",
+      "zone": 3,
+      "x": 0.588,
+      "y": 0.425,
+      "heat": 3,
+      "tag": "陆桥炮台",
+      "note": "布拉瓦通向主大陆的陆地门户与盐税卡。"
+    },
+    {
+      "id": "H12",
+      "name": "圣维拉",
+      "polity": "southerncross",
+      "kind": "stronghold",
+      "zone": 5,
+      "x": 0.642,
+      "y": 0.706,
+      "heat": 4,
+      "tag": "断崖商堡",
+      "note": "瘴气浓重的黄金河口内陆商堡，紧邻云瀑绝壁，火绳铳极易受潮。"
+    },
+    {
+      "id": "H13",
+      "name": "沃尔夫谷",
+      "polity": "grunwald",
+      "kind": "stronghold",
+      "zone": 1,
+      "x": 0.245,
+      "y": 0.172,
+      "heat": 2,
+      "tag": "寒林修道院",
+      "note": "林海深处戒备森严的教团谷垒。"
+    },
+    {
+      "id": "H14",
+      "name": "维里迪安",
+      "polity": "eldridge",
+      "kind": "stronghold",
+      "zone": 7,
+      "x": 0.8835,
+      "y": 0.1577,
+      "heat": 4,
+      "tag": "裂谷温室港",
+      "note": "第三大陆东北沉海废墟前哨，仅短夏与春秋卫星大潮可抵近。"
+    },
+    {
+      "id": "H15",
+      "name": "灰烬墟",
+      "polity": "ashlands",
+      "kind": "stronghold",
+      "zone": 3,
+      "x": 0.482,
+      "y": 0.392,
+      "heat": 5,
+      "tag": "焦土黑市",
+      "note": "碎冠大战焦土伤疤，无主走私军械与亡命佣兵的灰色巢穴。"
+    },
+    {
+      "id": "H16",
+      "name": "顺风泊",
+      "polity": "stormocean",
+      "kind": "stronghold",
+      "zone": 4,
+      "x": 0.38,
+      "y": 0.625,
+      "heat": 4,
+      "tag": "赤道中继岛",
+      "note": "风暴大洋信风走廊唯一的避风礁港，7-9月封海期仅黑帆敢靠。"
+    },
+    {
+      "id": "H17",
+      "name": "铁湾镇",
+      "polity": "newastoria",
+      "kind": "stronghold",
+      "zone": 6,
+      "x": 0.618,
+      "y": 0.946,
+      "heat": 2,
+      "tag": "冷钢锻湾",
+      "note": "新阿斯托里亚东南海湾铁匠与铸炮小镇。"
+    }
+  ],
+  "polities": {
+    "augusta": {
+      "name": "奥古斯塔利亚帝国",
+      "short": "奥古斯塔",
+      "color": "#cfa048",
+      "fill": "#7c5f2a",
+      "cx": 0.275,
+      "cy": 0.295,
+      "lx": 0.255,
+      "ly": 0.242
+    },
+    "volkov": {
+      "name": "沃尔科夫帝国",
+      "short": "沃尔科夫",
+      "color": "#7d95ad",
+      "fill": "#3b4e61",
+      "cx": 0.575,
+      "cy": 0.255,
+      "lx": 0.585,
+      "ly": 0.188
+    },
+    "solvia": {
+      "name": "索尔维亚帝国",
+      "short": "索尔维亚",
+      "color": "#cf5d48",
+      "fill": "#7b352c",
+      "cx": 0.225,
+      "cy": 0.468,
+      "lx": 0.215,
+      "ly": 0.428
+    },
+    "brava": {
+      "name": "布拉瓦自由邦",
+      "short": "布拉瓦",
+      "color": "#45a6b8",
+      "fill": "#255b69",
+      "cx": 0.565,
+      "cy": 0.448,
+      "lx": 0.594,
+      "ly": 0.436
+    },
+    "helveti": {
+      "name": "赫尔维蒂联邦",
+      "short": "赫尔维蒂",
+      "color": "#6cb07e",
+      "fill": "#315f44",
+      "cx": 0.448,
+      "cy": 0.285,
+      "lx": 0.448,
+      "ly": 0.232
+    },
+    "skellig": {
+      "name": "斯凯利格大公国",
+      "short": "斯凯利格",
+      "color": "#5f85b8",
+      "fill": "#2d476c",
+      "cx": 0.135,
+      "cy": 0.155,
+      "lx": 0.135,
+      "ly": 0.186
+    },
+    "grunwald": {
+      "name": "格林瓦尔德教国",
+      "short": "格林瓦尔德",
+      "color": "#548c62",
+      "fill": "#2b4e38",
+      "cx": 0.305,
+      "cy": 0.138,
+      "lx": 0.326,
+      "ly": 0.176
+    },
+    "southerncross": {
+      "name": "南十字皇家贸易公司",
+      "short": "南十字",
+      "color": "#c9953c",
+      "fill": "#705422",
+      "cx": 0.672,
+      "cy": 0.676,
+      "lx": 0.654,
+      "ly": 0.64
+    },
+    "babylonia": {
+      "name": "巴比伦尼亚高原联邦",
+      "short": "巴比伦尼亚",
+      "color": "#b37349",
+      "fill": "#66412b",
+      "cx": 0.546,
+      "cy": 0.748,
+      "lx": 0.532,
+      "ly": 0.712
+    },
+    "tarshish": {
+      "name": "塔尔西斯帝国",
+      "short": "塔尔西斯",
+      "color": "#c9613a",
+      "fill": "#783823",
+      "cx": 0.668,
+      "cy": 0.822,
+      "lx": 0.688,
+      "ly": 0.794
+    },
+    "newastoria": {
+      "name": "新阿斯托里亚联邦",
+      "short": "新阿斯托里亚",
+      "color": "#58a69b",
+      "fill": "#285c57",
+      "cx": 0.556,
+      "cy": 0.93,
+      "lx": 0.58,
+      "ly": 0.896
+    },
+    "eldridge": {
+      "name": "艾尔德里奇议会",
+      "short": "艾尔德里奇",
+      "color": "#7b85c2",
+      "fill": "#3b416b",
+      "cx": 0.829,
+      "cy": 0.2277,
+      "lx": 0.8414,
+      "ly": 0.1868
+    },
+    "ashlands": {
+      "name": "灰烬无主地",
+      "short": "灰烬地",
+      "color": "#997665",
+      "fill": "#4e3c35",
+      "cx": 0.478,
+      "cy": 0.392,
+      "lx": 0.484,
+      "ly": 0.366
+    },
+    "stormocean": {
+      "name": "风暴大洋",
+      "short": "风暴大洋",
+      "color": "#4d7c9c",
+      "fill": "#1c3548",
+      "cx": 0.38,
+      "cy": 0.625,
+      "lx": 0.38,
+      "ly": 0.625
+    }
+  },
+  "alignment": {
+    "cityCount": 51,
+    "citySource": "data.uiTemplates[0].htmlTemplate › LOCATIONS",
+    "unchanged": 49,
+    "adjusted": 2,
+    "thirdContinent": {
+      "rawBounds": [
+        0.862,
+        0.008,
+        1.092,
+        0.22
+      ],
+      "mappedBounds": [
+        0.74,
+        0.06,
+        0.96,
+        0.34
+      ],
+      "transform": "affine x/y map into the task brief's 0.74–0.96 × 0.06–0.34 box"
+    },
+    "adjustments": [
+      {
+        "id": "F12",
+        "name": "艾瑟瑞昂",
+        "cardSource": {
+          "x": 0.952,
+          "y": 0.146
+        },
+        "cardRuntimeAfterThirdShift": {
+          "x": 1.094,
+          "y": 0.096
+        },
+        "map": {
+          "x": 0.8261,
+          "y": 0.2423
+        }
+      },
+      {
+        "id": "H14",
+        "name": "维里迪安",
+        "cardSource": {
+          "x": 1.012,
+          "y": 0.082
+        },
+        "cardRuntimeAfterThirdShift": {
+          "x": 1.154,
+          "y": 0.032
+        },
+        "map": {
+          "x": 0.8835,
+          "y": 0.1577
+        }
+      }
+    ],
+    "note": "49 cities use the card's existing coordinates unchanged. F12 and H14 are mapped with the third continent from the old runtime THIRD_SHIFT layout into the brief's 0–1 box. Remove or disable applyThirdContinentShift and use these coordinates (or read cities[] from this manifest) to keep all 51 points aligned. The legacy card runtime positions are listed for review only."
+  },
+  "notes": "All paths are relative to the v1.0.0/ root and shared by Cloudflare R2, jsDelivr and a local HTTP server. terrain_day / polity_day are 4096x2560 RGB WebP q85; night_glow is a black-background additive mask for screen/lighter blending. No labels, grids, frames or red city dots are baked into the three base images. Tile convention: scaled-image pyramid, top-left origin, z=4 is native 4096x2560, each lower level halves both dimensions, 256px tiles, edge tiles padded transparent. The card's astrolabe.css/astrolabe.js engine is supplied separately by the card release flow and must sit next to this manifest for the 1.4KB shell."
+}

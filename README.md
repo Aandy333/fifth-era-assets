@@ -1,0 +1,43 @@
+# Fifth Era map assets · v1.0.0
+
+《第五纪元：钢铁、魔法、与战争》高清外链地图资产包。
+
+- jsDelivr base (pinned tag):  
+  `https://cdn.jsdelivr.net/gh/Aandy333/fifth-era-assets@v1.0.0/v1.0.0/`
+- Manifest: `v1.0.0/manifest.json`
+- `v1.0.0/` contains three 4096×2560 WebP q85 maps plus 434 tiles (`z=0..4`, 256 px).
+
+## Assets
+
+| File | Purpose |
+| --- | --- |
+| `v1.0.0/maps/world/terrain_day.webp` | Terrain / daylight basemap |
+| `v1.0.0/maps/world/polity_day.webp` | Copperplate polity overlay basemap |
+| `v1.0.0/maps/world/night_glow.webp` | Black-background night-light mask (`screen` / `lighter`) |
+| `v1.0.0/maps/world/tiles/terrain/` | z=0..4 terrain tiles, 217 files |
+| `v1.0.0/maps/world/tiles/polity/` | z=0..4 polity tiles, 217 files |
+
+![Terrain preview](docs/preview-terrain.jpg)
+
+![51 city alignment check](docs/preview-alignment-check.jpg)
+
+## 51 city alignment
+
+49 of 51 cities keep the card's existing coordinates. Because the third continent is mapped
+into the brief's `0.74–0.96 × 0.06–0.34` box, the two Eldritch cities move with it:
+
+| City | Map X | Map Y |
+| --- | --- | --- |
+| F12 艾瑟瑞昂 | 0.8261 | 0.2423 |
+| H14 维里迪安 | 0.8835 | 0.1577 |
+
+Remove/disable the old `THIRD_SHIFT` in the card engine, or read `cities[]` from
+`v1.0.0/manifest.json`. See `docs/city-alignment.csv` for all 51 rows.
+
+`astrolabe.css` / `astrolabe.js` are not part of this art-only repository; they are supplied
+by the card's own extraction/release flow and should be placed next to `manifest.json` when
+assembling the final CDN folder.
+
+The tile convention follows `build_map.py`: scaled-image pyramid, top-left origin, z=4 is
+native 4096×2560, each lower level halves both dimensions, 256 px tiles with transparent
+padding on edge tiles.
