@@ -882,6 +882,11 @@
     cam: {cx:0.58, cy:0.48, zoom:0.85, tx:0.58, ty:0.48, tz:0.85},
     compass: {active:false, a:null, b:null},
     studio: {pickMode:false, lastPick:null, alpha:0.85, imgs:{terrain:null, polity:null, glow:null}},
+    city3d: {
+      active:false, loading:false, closing:false, failed:false, auto:false,
+      ratio:0, locId:null, host:null, relay:null, libPromise:null, entryToken:0,
+      debug:null, lastPoi:null, relayLevel:null
+    },
     dormant: false,
     drawerTab: 'v1',
     plots: []
@@ -1423,6 +1428,15 @@
     bL5.textContent = '⚔ L5演武';
     bL5.addEventListener('click', function(){ injectHostInput(buildL5Command(loc.id, null)); });
     btns.appendChild(bL5);
+
+    if (loc.id === 'F01' && typeof enterCity3D === 'function'){
+      var b3d = document.createElement('button');
+      b3d.className = 'fe-btn sm wax';
+      b3d.textContent = '🏙 进入 3D 城郭';
+      b3d.setAttribute('data-fe-enter-3d', 'F01');
+      b3d.addEventListener('click', function(){ enterCity3D('F01'); });
+      btns.appendChild(b3d);
+    }
 
     root.querySelector('#fe-detail-card').classList.add('open');
   }
@@ -4578,6 +4592,7 @@
 
   function renderFrame(now){
     if (state.dormant) return;
+    if (state.city3d && state.city3d.active) return;
     /* 平滑镜头插值（对数阻尼保证 1× 到 90× 都丝滑跟手） */
     state.cam.cx += (state.cam.tx - state.cam.cx) * 0.18;
     state.cam.cy += (state.cam.ty - state.cam.cy) * 0.18;
@@ -4596,6 +4611,7 @@
       var sr = root.querySelector('#fe-status-right');
       if (sr) sr.textContent = LOCATIONS.length + '地 · ' + (state.face === 'terrain' ? '山川地貌' : '铜版势力') + ' · ' + zTag;
     }
+    maybeAutoEnterCity3D();
   }
 
   var rafId = null;
@@ -5291,6 +5307,423 @@
     clearBtn.parentNode.insertBefore(btn, clearBtn.nextSibling);
   })();
   bootHdBasemap();
+
+  /* ==================== 19. 2D/3D 城街接力（F01 圣帕拉蒂姆 MVP） ==================== */
+  var CITY3D_CITY_IDS = { F01: true };
+  var city3dHostEl = null;
+  var city3dRelayEl = null;
+  var CITY3D_LEVELS = [
+    ['world', '世界'], ['region', '地区'], ['city', '城市'], ['street', '街道']
+  ];
+
+  function loadScriptOnce(url, timeoutMs){
+    return new Promise(function(resolve, reject){
+      var script = document.createElement('script');
+      script.src = url;
+      script.async = true;
+      var settled = false;
+      var timer = setTimeout(function(){
+        if (settled) return;
+        settled = true;
+        script.onload = script.onerror = null;
+        if (script.parentNode) script.parentNode.removeChild(script);
+        reject(new Error('script timeout: ' + url));
+      }, timeoutMs || 30000);
+      script.onload = function(){
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve();
+      };
+      script.onerror = function(){
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (script.parentNode) script.parentNode.removeChild(script);
+        reject(new Error('script failed: ' + url));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function loadCity3DLibrary(){
+    if (window.THREE && window.FE_CITY3D) return Promise.resolve();
+    if (state.city3d.libPromise) return state.city3d.libPromise;
+    var base = HD_ACTIVE_BASE;
+    var chain = Promise.resolve();
+    if (!window.THREE){
+      chain = chain.then(function(){ return loadScriptOnce(base + 'three.min.js?v=1.0.0', 30000); }).then(function(){
+        if (!window.THREE) throw new Error('THREE missing');
+      });
+    }
+    if (!window.FE_CITY3D){
+      chain = chain.then(function(){ return loadScriptOnce(base + 'city3d.js?v=1.0.0', 30000); }).then(function(){
+        if (!window.FE_CITY3D) throw new Error('FE_CITY3D missing');
+      });
+    }
+    state.city3d.libPromise = chain.catch(function(err){
+      state.city3d.libPromise = null;
+      throw err;
+    });
+    return state.city3d.libPromise;
+  }
+
+  function ensureCity3DDom(){
+    if (!city3dHostEl){
+      city3dHostEl = document.createElement('div');
+      city3dHostEl.id = 'fe-city3d-host';
+      city3dHostEl.className = 'fe-city3d-host';
+      city3dHostEl.setAttribute('aria-hidden','true');
+      if (canvas && canvas.parentNode) canvas.parentNode.insertBefore(city3dHostEl, canvas.nextSibling);
+      else stageEl.appendChild(city3dHostEl);
+      state.city3d.host = city3dHostEl;
+    }
+    if (!city3dRelayEl){
+      city3dRelayEl = document.createElement('div');
+      city3dRelayEl.id = 'fe-zoom-relay';
+      city3dRelayEl.className = 'fe-zoom-relay';
+      for (var i = 0; i < CITY3D_LEVELS.length; i++){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-level', CITY3D_LEVELS[i][0]);
+        btn.textContent = CITY3D_LEVELS[i][1];
+        city3dRelayEl.appendChild(btn);
+      }
+      city3dRelayEl.addEventListener('click', function(ev){
+        var btn = ev.target.closest('button[data-level]');
+        if (!btn) return;
+        onCity3DRelayClick(btn.getAttribute('data-level'));
+      });
+      stageEl.appendChild(city3dRelayEl);
+      state.city3d.relay = city3dRelayEl;
+    }
+  }
+
+  function city3dTod(){
+    var t = getEffectiveTod();
+    return t === 'dawn' ? 'day' : t;
+  }
+
+  function city3dWeather(){
+    if (!state.fxEnabled) return 'none';
+    var loc = getLocById(state.city3d.locId || 'F01') || getLocById('F01');
+    var clim = resolveLocationClimate(loc.id);
+    return clim.particle || 'none';
+  }
+
+  function syncCity3DEnvironment(){
+    var c = state.city3d;
+    if (!c.active || !window.FE_CITY3D || typeof window.FE_CITY3D.setEnvironment !== 'function') return;
+    window.FE_CITY3D.setEnvironment(city3dTod(), city3dWeather());
+  }
+
+  function updateCity3DRelay(){
+    if (!city3dRelayEl) return;
+    var c = state.city3d;
+    var level = 'world';
+    if (c.active){
+      level = c.ratio >= 0.55 ? 'street' : 'city';
+    } else if (c.loading){
+      level = 'city';
+    } else if (c.closing){
+      level = 'region';
+    } else {
+      var cur = currentNav();
+      if (cur.level === 'L4' || cur.level === 'L45' || cur.level === 'L3' || state.cam.zoom >= 7.2) level = 'city';
+      else if (state.cam.zoom >= 1.7) level = 'region';
+    }
+    if (c.relayLevel === level) return;
+    c.relayLevel = level;
+    var btns = city3dRelayEl.querySelectorAll('button[data-level]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-level') === level);
+    }
+  }
+
+  function setCity3DZoomRatio(ratio){
+    var c = state.city3d;
+    if (!c.active || !window.FE_CITY3D || typeof window.FE_CITY3D.setZoomRatio !== 'function') return;
+    ratio = Math.max(0, Math.min(1, Number(ratio)));
+    c.ratio = ratio;
+    window.FE_CITY3D.setZoomRatio(ratio);
+    updateCity3DRelay();
+  }
+
+  function city3dDefaultRatio(){
+    try {
+      if (window.FE_CITY3D && typeof window.FE_CITY3D.getDebugInfo === 'function'){
+        var d = window.FE_CITY3D.getDebugInfo();
+        var lim = d && d.camLimits;
+        if (lim && isFinite(lim.minHeight) && isFinite(lim.maxHeight) && isFinite(lim.defaultHeight)){
+          var span = lim.maxHeight - lim.minHeight;
+          if (span > 0){
+            return Math.max(0, Math.min(1, (lim.maxHeight - lim.defaultHeight) / span));
+          }
+        }
+      }
+    } catch(e){}
+    return 0.5;
+  }
+
+  function apply2DViewAfterCity3D(level){
+    var loc = getLocById('F01');
+    if (!loc) return;
+    if (level === 'world'){
+      var dv = getDefaultWorldView();
+      state.navStack = [{level:'L1', id:'world', label:'L1 世界'}];
+      setCamTarget(dv.cx, dv.cy, dv.zoom);
+      state.cam.cx = dv.cx; state.cam.cy = dv.cy; state.cam.zoom = dv.zoom;
+    } else {
+      var pol = POLITIES[loc.polity];
+      state.navStack = [
+        {level:'L1', id:'world', label:'L1 世界'},
+        {level:'L2', id:loc.polity, label:'L2 ' + (pol ? pol.short : loc.polity)}
+      ];
+      var tx = pol ? pol.cx : loc.x;
+      var ty = pol ? pol.cy : loc.y;
+      setCamTarget(tx, ty, 2.35);
+      state.cam.cx = tx; state.cam.cy = ty; state.cam.zoom = 2.35;
+    }
+    closeDetailCard();
+    renderBreadcrumbs();
+    updateEmptyBlueprint();
+    updateStatusStrip();
+    resizeCanvas();
+    renderFrame(performance.now());
+    updateCity3DRelay();
+  }
+
+  function city3dTravel(poi){
+    if (!poi) return;
+    var key = poi.wbKey || poi.name || '';
+    injectHostInput('动身前往【' + key + '】');
+  }
+
+  function exitCity3D(targetLevel){
+    var c = state.city3d;
+    var target = targetLevel === 'world' ? 'world' : 'region';
+    if (c.loading && !c.active){
+      c.entryToken++;
+      c.loading = false;
+      c.failed = false;
+      if (city3dHostEl){
+        city3dHostEl.classList.remove('show');
+        city3dHostEl.style.display = 'none';
+      }
+      root.classList.remove('fe-city3d-active');
+      apply2DViewAfterCity3D(target);
+      return;
+    }
+    if (!c.active || c.closing) return;
+    c.closing = true;
+    c.active = false;
+    if (city3dHostEl) city3dHostEl.classList.remove('show');
+    apply2DViewAfterCity3D(target);
+    setTimeout(function(){
+      if (window.FE_CITY3D && typeof window.FE_CITY3D.leave === 'function'){
+        try { window.FE_CITY3D.leave(); } catch(e){}
+      }
+      if (city3dHostEl){
+        city3dHostEl.classList.remove('show');
+        city3dHostEl.style.display = 'none';
+      }
+      root.classList.remove('fe-city3d-active');
+      c.closing = false;
+      c.loading = false;
+      c.locId = null;
+      c.ratio = 0;
+      c.auto = false;
+      c.relayLevel = null;
+      updateCity3DRelay();
+      updateStatusStrip();
+      resizeCanvas();
+      renderFrame(performance.now());
+    }, 380);
+  }
+
+  function enterCity3D(locId, options){
+    options = options || {};
+    locId = locId || 'F01';
+    var c = state.city3d;
+    if (!CITY3D_CITY_IDS[locId]){
+      showToast('3D 城郭尚未接入该城市');
+      return Promise.resolve(false);
+    }
+    if (c.loading || c.closing) return Promise.resolve(false);
+    if (c.active){
+      if (typeof options.initialRatio === 'number') setCity3DZoomRatio(options.initialRatio);
+      return Promise.resolve(true);
+    }
+    ensureCity3DDom();
+    c.loading = true;
+    c.failed = false;
+    c.auto = !!options.auto;
+    c.entryToken = (c.entryToken || 0) + 1;
+    var token = c.entryToken;
+    var loc = getLocById(locId);
+    if (loc){
+      var pol = POLITIES[loc.polity];
+      state.selectedLocId = loc.id;
+      state.selectedNode = null;
+      state.navStack = [
+        {level:'L1', id:'world', label:'L1 世界'},
+        {level:'L2', id:loc.polity, label:'L2 ' + (pol ? pol.short : loc.polity)},
+        {level:'L3', id:loc.id, label:'L3 ' + loc.name}
+      ];
+      setCamTarget(loc.x, loc.y, 7.6);
+      state.cam.cx = loc.x; state.cam.cy = loc.y; state.cam.zoom = 7.6;
+      closeDetailCard();
+      root.querySelector('#fe-climate-panel').classList.remove('open');
+      root.querySelector('#fe-studio-panel').classList.remove('open');
+      openCompass(false);
+      renderBreadcrumbs();
+      updateEmptyBlueprint();
+      resizeCanvas();
+      renderFrame(performance.now());
+    }
+    c.locId = locId;
+    showToast('正在加载 3D 城郭…');
+    city3dHostEl.style.display = 'block';
+    city3dHostEl.classList.remove('show');
+    city3dHostEl.setAttribute('aria-hidden','true');
+    var opts = {
+      baseUrl: HD_ACTIVE_BASE,
+      tod: city3dTod(),
+      weather: city3dWeather(),
+      npcs: VARS.npcs,
+      onSelectPoi: function(poi, context){
+        c.lastPoi = poi;
+        if (context && context.action === 'travel') city3dTravel(poi);
+      },
+      onTravel: function(poi){ c.lastPoi = poi; city3dTravel(poi); },
+      onExitTo2D: function(){ exitCity3D('region'); },
+      onZoomRatioChange: function(ratio){
+        if (typeof ratio === 'number'){
+          c.ratio = Math.max(0, Math.min(1, ratio));
+          updateCity3DRelay();
+        }
+      },
+      onReady: function(info){ c.debug = info; }
+    };
+    c.entryPromise = loadCity3DLibrary().then(function(){
+      if (c.entryToken !== token) throw new Error('canceled');
+      return window.FE_CITY3D.enter(city3dHostEl, locId, opts);
+    }).then(function(info){
+      if (c.entryToken !== token){
+        if (window.FE_CITY3D && typeof window.FE_CITY3D.leave === 'function'){
+          try { window.FE_CITY3D.leave(); } catch(e){}
+        }
+        return false;
+      }
+      c.loading = false;
+      c.active = true;
+      c.closing = false;
+      c.failed = false;
+      c.auto = false;
+      c.locId = locId;
+      if (typeof options.initialRatio === 'number'){
+        c.ratio = Math.max(0, Math.min(1, options.initialRatio));
+      } else if (info && info.camLimits && isFinite(info.camLimits.minHeight) &&
+                 isFinite(info.camLimits.maxHeight) && isFinite(info.camLimits.defaultHeight) &&
+                 info.camLimits.maxHeight > info.camLimits.minHeight){
+        c.ratio = Math.max(0, Math.min(1,
+          (info.camLimits.maxHeight - info.camLimits.defaultHeight) /
+          (info.camLimits.maxHeight - info.camLimits.minHeight)));
+      } else {
+        c.ratio = 0.5;
+      }
+      if (window.FE_CITY3D && typeof window.FE_CITY3D.setZoomRatio === 'function'){
+        window.FE_CITY3D.setZoomRatio(c.ratio);
+      }
+      syncCity3DEnvironment();
+      if (city3dHostEl){
+        city3dHostEl.setAttribute('aria-hidden','false');
+        city3dHostEl.classList.add('show');
+      }
+      root.classList.add('fe-city3d-active');
+      if (info) c.debug = info;
+      var statusLeft = root.querySelector('#fe-status-left');
+      if (statusLeft && loc) statusLeft.textContent = '3D 城郭 · ' + loc.name + '（F01）｜拖拽平移 · 滚轮/双指缩放 · 点击建筑查看街角';
+      var statusRight = root.querySelector('#fe-status-right');
+      if (statusRight) statusRight.textContent = 'F01 · 3D 城郭沙盘';
+      updateCity3DRelay();
+      showToast('已进入 F01 圣帕拉蒂姆 3D 城郭');
+      return true;
+    }).catch(function(err){
+      if (c.entryToken !== token) return false;
+      c.loading = false;
+      c.active = false;
+      c.failed = true;
+      c.locId = null;
+      if (window.FE_CITY3D && typeof window.FE_CITY3D.leave === 'function'){
+        try { window.FE_CITY3D.leave(); } catch(e){}
+      }
+      if (city3dHostEl){
+        city3dHostEl.classList.remove('show');
+        city3dHostEl.style.display = 'none';
+        city3dHostEl.setAttribute('aria-hidden','true');
+      }
+      root.classList.remove('fe-city3d-active');
+      console.warn('[FIFTH_ERA] 3D city load failed:', err && err.message ? err.message : err);
+      showToast('3D 城郭加载失败，已保留 2D 地图');
+      updateCity3DRelay();
+      return false;
+    });
+    return c.entryPromise;
+  }
+
+  function onCity3DRelayClick(level){
+    var c = state.city3d;
+    if (c.loading || c.closing) return;
+    if (level === 'world' || level === 'region'){
+      if (c.active){ exitCity3D(level); return; }
+      apply2DViewAfterCity3D(level);
+      return;
+    }
+    if (level === 'city' || level === 'street'){
+      if (c.active){
+        setCity3DZoomRatio(level === 'street' ? 1 : city3dDefaultRatio());
+        return;
+      }
+      if (level === 'street') enterCity3D('F01', {initialRatio: 1});
+      else enterCity3D('F01');
+      return;
+    }
+  }
+
+  function maybeAutoEnterCity3D(){
+    updateCity3DRelay();
+    var c = state.city3d;
+    if (!c || !c.host || c.active || c.loading || c.closing || c.failed) return;
+    if (state.dormant) return;
+    var cur = currentNav();
+    if (cur.level === 'L4' || cur.level === 'L45') return;
+    if (state.cam.zoom < 7.6) return;
+    var loc = getLocById('F01');
+    if (!loc || Math.abs(state.cam.cx - loc.x) > 0.035 || Math.abs(state.cam.cy - loc.y) > 0.035) return;
+    enterCity3D('F01', {auto:true});
+  }
+
+  window.FIFTH_ERA_CITY3D = {
+    getState: function(){
+      var c = state.city3d;
+      return {active:c.active, loading:c.loading, closing:c.closing, failed:c.failed,
+        ratio:c.ratio, locId:c.locId, base:HD_ACTIVE_BASE,
+        debug:c.debug, libReady:!!(window.THREE && window.FE_CITY3D),
+        lastPoi:c.lastPoi ? {id:c.lastPoi.id, name:c.lastPoi.name, wbKey:c.lastPoi.wbKey} : null};
+    },
+    enter: enterCity3D,
+    exit: exitCity3D,
+    setZoomRatio: setCity3DZoomRatio
+  };
+  window.FIFTH_ERA_MAP_API.enterCity3D = enterCity3D;
+  window.FIFTH_ERA_MAP_API.exitCity3D = exitCity3D;
+  window.FIFTH_ERA_MAP_API.getCity3DState = window.FIFTH_ERA_CITY3D.getState;
+
+  ensureCity3DDom();
+  root.querySelector('#fe-btn-day').addEventListener('click', function(){ syncCity3DEnvironment(); });
+  root.querySelector('#fe-btn-fx').addEventListener('click', function(){ syncCity3DEnvironment(); });
+  updateCity3DRelay();
 
   rafId = requestAnimationFrame(loop);
 })();

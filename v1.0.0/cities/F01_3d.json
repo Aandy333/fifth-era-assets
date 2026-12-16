@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "locId": "F01",
+  "name": "圣帕拉蒂姆",
+  "polity": "augusta",
+  "scaleMetersPerUnit": 10,
+  "bounds": {"minX":-180,"maxX":180,"minZ":-180,"maxZ":180},
+  "camera": {"defaultTarget":[0,0,31],"defaultHeight":85,"minHeight":18,"maxHeight":165,"exitTo2DHeight":175},
+  "theme": {"groundColor":"#7f9458","roadColor":"#b8ab8e","waterColor":"#3e6b82","wallColor":"#8a8377","roofPalette":["#c85a3b","#6f86a3","#d6be86","#8c5340"]},
+  "terrain": {"hills":[{"id":"white_peak","name":"圣白峰","x":0,"z":-156,"radius":24,"height":38,"color":"#d6d2c8"}],"rivers":[{"id":"mother_river","name":"母亲大河","width":16,"points":[[160,-70],[120,-50],[84,-31],[58,-10],[36,22],[22,42],[4,51],[-18,56],[-45,60],[-70,54.5],[-90,66],[-120,73],[-160,83]]}],"roads":[{"name":"中轴大道南段","width":3.6,"style":"imperial","points":[[0,146],[0,104],[0,76],[0,50],[0,10],[0,-14]]},{"name":"中轴大道北段","width":3.6,"style":"imperial","points":[[0,-48],[0,-76],[0,-104],[0,-132]]},{"name":"金轮长街","width":2.8,"style":"main","points":[[-136,0],[-104,0],[-50,0],[0,0],[51,0],[104,0],[136,0]]},{"name":"东北兵工大道","width":2.4,"style":"main","points":[[0,0],[15,-5],[28,-8],[42,-16],[54,-30],[62,-48],[70,-64.4]]},{"name":"煤港支路","width":2.0,"style":"main","points":[[54,-30],[66,-38],[78,-46],[84,-50]]},{"name":"军械库环道","width":2.0,"style":"main","points":[[62,-48],[74,-60],[86,-74],[84,-86],[90.2,-90.2]]},{"name":"铁砧军械路","width":2.0,"style":"main","points":[[70,-64.4],[62,-70],[58.8,-72],[52,-78],[58,-86],[74,-88],[90.2,-90.2]]},{"name":"西南大道","width":2.4,"style":"main","points":[[-11.2,22.4],[-25,31],[-42,44],[-55,54],[-60,59],[-66,64],[-70,67.2]]},{"name":"暗渠黑市巷","width":2.0,"style":"main","points":[[-70,67.2],[-76,78],[-84,88],[-90.2,90.2]]},{"name":"西市河岸街","width":2.2,"style":"main","points":[[-130,38],[-100,46],[-90,46],[-70,42],[-45,44],[-15,34],[4,20],[14,10]]},{"name":"钟摆塔支路","width":2.0,"style":"main","points":[[0,-76],[-14,-80],[-28,-86],[-40,-92]]},{"name":"盘山御道","width":2.2,"style":"main","points":[[0,-104],[18,-100],[32,-97],[40,-100],[48,-110],[50,-122],[42,-132],[30,-136]]}]},
+  "walls": [
+    {"ring":"ring1","name":"内环·金穹垣","style":"marble_ring","height":1.4,"points":[[24.0,0.0],[20.8,12.0],[12.0,20.8],[0.0,24.0],[-12.0,20.8],[-20.8,12.0],[-24.0,0.0],[-20.8,-12.0],[-12.0,-20.8],[0.0,-24.0],[12.0,-20.8],[20.8,-12.0]],"gates":[]},
+    {"ring":"ring2","name":"二环·权贵垣","style":"stone_ring","height":1.8,"points":[[50.0,0.0],[43.3,25.0],[25.0,43.3],[0.0,50.0],[-25.0,43.3],[-43.3,25.0],[-50.0,0.0],[-43.3,-25.0],[-25.0,-43.3],[0.0,-50.0],[25.0,-43.3],[43.3,-25.0]],"gates":[{"id":"G02","districtId":"S02","name":"金穹权贵门","x":0.0,"z":-50.0,"rotY":3.1416,"wbKey":"内环街巷","ring":"ring2"}]},
+    {"ring":"ring3","name":"三环·中环垣","style":"stone_ring","height":2.0,"points":[[76.0,0.0],[65.8,38.0],[38.0,65.8],[0.0,76.0],[-38.0,65.8],[-65.8,38.0],[-76.0,0.0],[-65.8,-38.0],[-38.0,-65.8],[0.0,-76.0],[38.0,-65.8],[65.8,-38.0]],"gates":[{"id":"G01","districtId":"S01","name":"漕运市井门","x":0.0,"z":76.0,"rotY":0.0,"wbKey":"中环街巷","ring":"ring3"}]},
+    {"ring":"ring4","name":"四环·外郭垣","style":"stone_ring","height":2.2,"points":[[104.0,0.0],[90.1,52.0],[52.0,90.1],[0.0,104.0],[-52.0,90.1],[-90.1,52.0],[-104.0,0.0],[-90.1,-52.0],[-52.0,-90.1],[0.0,-104.0],[52.0,-90.1],[90.1,-52.0]],"gates":[]},
+    {"ring":"ring5","name":"五环·帝都城垣","style":"star_bastion","height":2.6,"points":[[132.0,0.0],[114.3,66.0],[66.0,114.3],[0.0,132.0],[-66.0,114.3],[-114.3,66.0],[-132.0,0.0],[-114.3,-66.0],[-66.0,-114.3],[0.0,-132.0],[66.0,-114.3],[114.3,-66.0]],"gates":[{"id":"G03","districtId":"S03","name":"暗渠黑市门","x":-90.2,"z":90.2,"rotY":-0.7854,"wbKey":"西南棚户","ring":"ring5"},{"id":"G04","districtId":"S04","name":"黑烟军械门","x":90.2,"z":-90.2,"rotY":2.3562,"wbKey":"东北兵工","ring":"ring5"},{"id":"G05","districtId":"S05","name":"圣座御轨门","x":0.0,"z":-132.0,"rotY":3.1416,"wbKey":"停泊环","ring":"ring5"}]}
+  ],
+  "gates": [
+    {"id":"G01","districtId":"S01","name":"漕运市井门","x":0.0,"z":76.0,"rotY":0.0,"wbKey":"中环街巷","ring":"ring3"},
+    {"id":"G02","districtId":"S02","name":"金穹权贵门","x":0.0,"z":-50.0,"rotY":3.1416,"wbKey":"内环街巷","ring":"ring2"},
+    {"id":"G03","districtId":"S03","name":"暗渠黑市门","x":-90.2,"z":90.2,"rotY":-0.7854,"wbKey":"西南棚户","ring":"ring5"},
+    {"id":"G04","districtId":"S04","name":"黑烟军械门","x":90.2,"z":-90.2,"rotY":2.3562,"wbKey":"东北兵工","ring":"ring5"},
+    {"id":"G05","districtId":"S05","name":"圣座御轨门","x":0.0,"z":-132.0,"rotY":3.1416,"wbKey":"停泊环","ring":"ring5"}
+  ],
+  "rings": [
+    {"id":"ring1","name":"内环·金穹垣","radius":24,"wall":"ring1"},
+    {"id":"ring2","name":"二环·权贵垣","radius":50,"wall":"ring2"},
+    {"id":"ring3","name":"三环·中环垣","radius":76,"wall":"ring3"},
+    {"id":"ring4","name":"四环·外郭垣","radius":104,"wall":"ring4"},
+    {"id":"ring5","name":"五环·帝都城垣","radius":132,"wall":"ring5"}
+  ],
+  "districts": [
+    {"id":"S01","name":"中环街巷","x":-11.2,"z":22.4,"wbKey":"中环街巷","tag":"漕运市井门","note":"贯穿千帆港与金轮长街的商旅主干，行会、酒馆与关税人流最密。","gateId":"G01"},
+    {"id":"S02","name":"内环街巷","x":0.0,"z":-22.4,"wbKey":"内环街巷","tag":"金穹权贵门","note":"大理石大道、大教堂、黄铜之翼武装分行与大竞技场环拱帝都中枢。","gateId":"G02"},
+    {"id":"S03","name":"西南棚户","x":-70.0,"z":67.2,"wbKey":"西南棚户","tag":"暗渠黑市门","note":"鞣革酸臭与排污暗渠交错的贫民迷宫，质押行与地下印刷点蛰伏其间。","gateId":"G03"},
+    {"id":"S04","name":"东北兵工","x":70.0,"z":-64.4,"wbKey":"东北兵工","tag":"黑烟军械门","note":"煤灰与铸铁轰鸣的皇家兵工与黑轮大营防区，盘查森严。","gateId":"G04"},
+    {"id":"S05","name":"停泊环","x":0.0,"z":-92.4,"wbKey":"停泊环","tag":"圣座御轨门","note":"紧贴圣白峰与万轮圣座轨道的御前停泊区，钟摆塔与质子馆林立。","gateId":"G05"}
+  ],
+  "pois": [
+    {"id":"R01","districtId":"S01","name":"大河千帆港关税总卡","archetype":"house_row","x":-44.8,"y":0,"z":36.4,"rotY":0.35,"scale":[2.4,1.6,1.5],"roofColor":"#6f86a3","wbKey":"大河千帆港关税总卡","summary":"大河漕运入城总卡，货船报关、银币厘金与私货查缉焦点。"},
+    {"id":"R02","districtId":"S01","name":"金轮长街旧铁戟酒馆","archetype":"house_gable","x":-5.6,"y":0,"z":39.2,"rotY":0.15,"scale":[1.7,1.4,1.5],"roofColor":"#c85a3b","wbKey":"金轮长街旧铁戟酒馆","summary":"退伍雇佣兵、河船水手与小道消息贩子的烟火聚所。"},
+    {"id":"R03","districtId":"S01","name":"内环边缘蓝丝绒沙龙","archetype":"manor_courtyard","x":28.0,"y":0,"z":14.0,"rotY":-0.35,"scale":[1.9,1.5,1.8],"roofColor":"#6f86a3","wbKey":"内环边缘蓝丝绒沙龙","summary":"新贵、期票掮客与贵妇打探风声的半公开沙龙。"},
+    {"id":"R04","districtId":"S02","name":"圣座广场与大教堂","archetype":"cathedral_spire","x":0.0,"y":0,"z":-30.8,"rotY":0.0,"scale":[2.6,2.8,2.6],"roofColor":"#d6be86","wbKey":"圣座广场与大教堂","summary":"黑铁律令钢印与教会圣礼交汇的帝国仪式心脏。"},
+    {"id":"R05","districtId":"S02","name":"黄铜之翼武装分行","archetype":"keep_citadel","x":-30.8,"y":0,"z":-11.2,"rotY":0.6,"scale":[1.9,1.9,2.0],"roofColor":"#d6be86","wbKey":"黄铜之翼武装分行","summary":"期票兑付、抵押契约与重甲雇佣卫队守护的金库要塞。"},
+    {"id":"R06","districtId":"S02","name":"黑轮大竞技场与石楼","archetype":"keep_citadel","x":36.4,"y":0,"z":-19.6,"rotY":-0.45,"scale":[2.9,1.7,2.9],"roofColor":"#8c5340","wbKey":"黑轮大竞技场与石楼","summary":"贵族决斗、铁甲角力与流言下注的巨型环状石楼。"},
+    {"id":"R07","districtId":"S03","name":"鞣革暗沟与斗狗坑","archetype":"house_gable","x":-89.6,"y":0,"z":53.2,"rotY":1.2,"scale":[1.5,0.9,1.5],"roofColor":"#8c5340","wbKey":"鞣革暗沟与斗狗坑","summary":"刺鼻硝皮池畔的底层赌窝，亡命徒藏身处。"},
+    {"id":"R08","districtId":"S03","name":"西南黑市质押与掮客行","archetype":"house_row","x":-58.8,"y":0,"z":81.2,"rotY":2.3,"scale":[1.8,1.2,1.5],"roofColor":"#6f86a3","wbKey":"西南黑市质押与掮客行","summary":"无契赃物、淘汰军械与假通行证流转暗门。"},
+    {"id":"R09","districtId":"S03","name":"排污暗渠地下印刷点","archetype":"house_gable","x":-81.2,"y":0,"z":95.2,"rotY":-0.5,"scale":[1.4,0.9,1.4],"roofColor":"#8c5340","wbKey":"排污暗渠地下印刷点","summary":"散发平民觉醒传单与违禁讽刺版画的潮湿石窟。"},
+    {"id":"R10","districtId":"S04","name":"皇家兵工坊与煤码头","archetype":"dock_crane","x":84.0,"y":0,"z":-44.8,"rotY":-0.25,"scale":[2.6,2.1,2.2],"roofColor":"#6f86a3","wbKey":"皇家兵工坊与煤码头","summary":"昼夜不熄的铸炮炉与大河运煤专属码头。"},
+    {"id":"R11","districtId":"S04","name":"铁砧军械库与试射场","archetype":"manor_courtyard","x":58.8,"y":0,"z":-78.4,"rotY":0.5,"scale":[2.2,1.5,2.2],"roofColor":"#8c5340","wbKey":"铁砧军械库与试射场","summary":"转轮手铳、板甲抗弹试射与军需签发重地。"},
+    {"id":"R12","districtId":"S04","name":"黑轮大营与军法哨","archetype":"keep_citadel","x":95.2,"y":0,"z":-78.4,"rotY":0.15,"scale":[2.5,1.9,2.2],"roofColor":"#6f86a3","wbKey":"黑轮大营与军法哨","summary":"帝都常备精锐驻营与军法审讯哨楼。"},
+    {"id":"R13","districtId":"S05","name":"静音钟摆塔与冷凝坞","archetype":"cathedral_spire","x":-33.6,"y":0,"z":-84.0,"rotY":0.7,"scale":[1.3,2.8,1.3],"roofColor":"#d6be86","wbKey":"静音钟摆塔与冷凝坞","summary":"调节停泊环奇点蒸汽与履带检修的精密高塔。"},
+    {"id":"R14","districtId":"S05","name":"停泊环御前与质子馆","archetype":"manor_courtyard","x":5.6,"y":0,"z":-98.0,"rotY":-0.1,"scale":[2.4,1.6,2.2],"roofColor":"#c85a3b","wbKey":"停泊环御前与质子馆","summary":"各藩领主质子与使团候见圣座的高墙庭院。"},
+    {"id":"R15","districtId":"S05","name":"圣白峰盘山御道","archetype":"gate_tower","x":39.2,"y":0,"z":-106.4,"rotY":-0.6,"scale":[1.4,1.7,1.4],"roofColor":"#8c5340","wbKey":"圣白峰盘山御道","summary":"俯瞰全城五环与母亲大河的警戒盘山石道。"}
+  ],
+  "fillerBlocks": [
+    {"zone":"inner_civic","center":[0,-18],"radius":30,"count":60,"seed":1101,"archetypes":["house_row","manor_courtyard","house_gable"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"inner_south_market","center":[2,28],"radius":15,"count":24,"seed":1102,"archetypes":["house_row","house_gable"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"inner_northwest","center":[-38,-52],"radius":18,"count":30,"seed":1103,"archetypes":["house_row","manor_courtyard"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"inner_northeast","center":[40,-46],"radius":18,"count":30,"seed":1104,"archetypes":["house_row","manor_courtyard"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"northeast_works","center":[76,-42],"radius":18,"count":56,"seed":1105,"archetypes":["house_gable","house_row"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"northeast_barracks","center":[86,-74],"radius":14,"count":24,"seed":1106,"archetypes":["house_row","house_gable"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"southwest_slums","center":[-76,74],"radius":20,"count":52,"seed":1107,"archetypes":["house_gable","house_row"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"southwest_riverbank","center":[-90,40],"radius":14,"count":22,"seed":1108,"archetypes":["house_gable","house_row"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"north_stop_ring","center":[0,-96],"radius":18,"count":34,"seed":1109,"archetypes":["house_row","manor_courtyard","house_gable"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"northwest_clock","center":[-38,-92],"radius":14,"count":22,"seed":1110,"archetypes":["house_row","house_gable"],"avoidRoads":true,"avoidWater":true},
+    {"zone":"northeast_peak_road","center":[40,-104],"radius":12,"count":18,"seed":1111,"archetypes":["house_gable","house_row"],"avoidRoads":true,"avoidWater":true}
+  ],
+  "trees": [
+    {"zone":"white_peak_pine_belt","center":[-38,-128],"radius":12,"count":24,"seed":2101,"type":"tree_pine"},
+    {"zone":"east_river_grove","center":[96,6],"radius":18,"count":26,"seed":2102,"type":"tree_broad"},
+    {"zone":"south_bank_grove","center":[-16,100],"radius":20,"count":30,"seed":2103,"type":"tree_broad"},
+    {"zone":"west_greenbelt","center":[-112,16],"radius":16,"count":22,"seed":2104,"type":"tree_broad"},
+    {"zone":"northeast_pine_grove","center":[64,-96],"radius":12,"count":18,"seed":2105,"type":"tree_pine"},
+    {"zone":"palace_garden","center":[14,-58],"radius":8,"count":12,"seed":2106,"type":"tree_broad"}
+  ],
+  "bridges": [
+    {"name":"圣座中轴桥","x":0,"z":52,"rotY":1.5708,"span":20},
+    {"name":"金轮石桥","x":51,"z":0,"rotY":0,"span":20},
+    {"name":"暗渠石桥","x":-60,"z":58,"rotY":2.4038,"span":20}
+  ],
+  "coordinateMapping": {"source":"astrolabe.js LOCATION_DRILL_REGISTRY.l4.F01","formula":"x=(nx-0.5)*280, z=(ny-0.5)*280","span":280.0,"center":[0.5,0.5],"origin":[0,0],"axes":"+X east, +Z south, +Y up; 1 unit = 10 m"},
+  "generatedBy": "scripts/build_f01_city3d.py"
+}
