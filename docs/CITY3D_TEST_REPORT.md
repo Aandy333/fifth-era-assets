@@ -28,6 +28,14 @@
   - `tests/city3d-test-report.md`（26/26 项通过）
 - 与 2D 引擎集成后的本地测试页：
   - `tests/integration-handoff.html`
+- 本地打开方式（浏览器需走 HTTP，不能直接用 file://）：
+
+```powershell
+cd fifth-era-map
+python -m http.server 8787
+# http://127.0.0.1:8787/tests/integration-handoff.html
+# http://127.0.0.1:8787/tests/city3d-standalone.html
+```
 - 模块构建与测试：
 
 ```powershell
